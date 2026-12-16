@@ -1,0 +1,148 @@
+# Реестр исключений Security Baseline для prototype.
+#
+# Правила те же, что в devsecops-baseline:
+#  - waiver действует только при наличии owner, reason и будущей даты expires_at;
+#  - просроченный waiver — ошибка gate, а не тихое исключение;
+#  - пересматривается ежеквартально и при обновлении базового образа;
+#  - исправимые находки (starlette 0.46.2, отсутствие HEALTHCHECK) закрыты
+#    в этом же PR, а не подавлены.
+#
+# Источник: Trivy image scan от 2026-12-15 (Debian 13, python:3.12-slim
+# после apt-get upgrade). Набор CVE совпадает с devsecops-baseline:
+# те же пакеты базового образа, патчей в Debian 13 на дату аудита нет.
+waivers:
+  - id: CVE-2025-69720
+    scanner: trivy
+    packages:
+      - libncursesw6
+      - libtinfo6
+      - ncurses-base
+      - ncurses-bin
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-119373
+    scanner: trivy
+    packages:
+      - libsqlite3-0
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-119374
+    scanner: trivy
+    packages:
+      - libsqlite3-0
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-119379
+    scanner: trivy
+    packages:
+      - libsqlite3-0
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-16742
+    scanner: trivy
+    packages:
+      - libsystemd0
+      - libudev1
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-54369
+    scanner: trivy
+    packages:
+      - libacl1
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-76642
+    scanner: trivy
+    packages:
+      - bsdutils
+      - libblkid1
+      - liblastlog2-2
+      - libmount1
+      - libsmartcols1
+      - libuuid1
+      - login
+      - mount
+      - util-linux
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-78408
+    scanner: trivy
+    packages:
+      - bsdutils
+      - libblkid1
+      - liblastlog2-2
+      - libmount1
+      - libsmartcols1
+      - libuuid1
+      - login
+      - mount
+      - util-linux
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-78409
+    scanner: trivy
+    packages:
+      - bsdutils
+      - libblkid1
+      - liblastlog2-2
+      - libmount1
+      - libsmartcols1
+      - libuuid1
+      - login
+      - mount
+      - util-linux
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-78410
+    scanner: trivy
+    packages:
+      - bsdutils
+      - libblkid1
+      - liblastlog2-2
+      - libmount1
+      - libsmartcols1
+      - libuuid1
+      - login
+      - mount
+      - util-linux
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28
+  - id: CVE-2026-9538
+    scanner: trivy
+    packages:
+      - perl-base
+    owner: gornyhivan01
+    reason: >-
+      Нет исправленной версии в Debian 13 на 2026-12-15. Риск принят
+      до появления патча; пересмотреть при обновлении базового образа.
+    expires_at: 2027-02-28

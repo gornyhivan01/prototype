@@ -1,0 +1,26 @@
+name: Security Baseline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-baseline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reusable-scan:
+    # Переиспользуемый workflow из devsecops-workflows, закреплённый на v1.0.1.
+    # SHA в uses: и в workflow-ref обязан совпадать: gate и workflow одной версии.
+    uses: gornyhivan01/devsecops-workflows/.github/workflows/reusable-security.yml@1139bbfedc430c73fe37116e2921baa65ba2fd09 # v1.0.1
+    with:
+      python-version: "3.12"
+      app-path: src
+      dockerfile: Dockerfile
+      waivers-file: security-waivers.yaml
+      workflow-ref: 1139bbfedc430c73fe37116e2921baa65ba2fd09

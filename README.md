@@ -268,6 +268,27 @@ RBAC, архивирование задач, админские ручки, фи
 
 Пуш образа в реестр и автодеплой не выполняются.
 
+### Security Baseline
+
+[`.github/workflows/security.yml`](.github/workflows/security.yml) вызывает
+переиспользуемый workflow из
+[`devsecops-workflows`](https://github.com/gornyhivan01/devsecops-workflows)
+(тег `v1.0.1`, закреплён по SHA) — пример повторного использования без
+копирования сканеров в репозиторий:
+
+| Этап | Инструмент |
+|---|---|
+| SAST | Bandit, Semgrep |
+| SCA | pip-audit по `uv.lock` |
+| IaC | Checkov (`Dockerfile`) |
+| Секреты | Gitleaks (`.gitleaksignore` — только синтетический `SECRET_KEY` из CI) |
+| Контейнер | Docker build → Trivy и SBOM (Syft, CycloneDX/SPDX) |
+| Gate | `release_gate.py`: HIGH/CRITICAL без действующего waiver — ошибка |
+
+Исключения — в [`security-waivers.yaml`](security-waivers.yaml): только
+пакеты базового образа Debian 13 без исправленной версии, с owner, причиной
+и сроком до 2027-02-28.
+
 ## Структура
 
 ```
